@@ -1,10 +1,10 @@
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 generator client {
   provider = "prisma-client-js"
+  engineType = "library"
 }
 
 enum TaskStatus {
@@ -18,7 +18,7 @@ enum TaskStatus {
 
 model User {
   id           String    @id @default(uuid()) @db.Uuid
-  name         String    @db.Varchar(255)
+  name         String    
   email        String    @unique
   passwordHash String    @map("password_hash")
   createdAt    DateTime  @default(now()) @map("created_at")
@@ -32,7 +32,7 @@ model User {
 
 model Project {
   id          String   @id @default(uuid()) @db.Uuid
-  name        String   @db.Varchar(255)
+  name        String   
   description String?  @db.Text
   ownerId     String   @map("owner_id") @db.Uuid
   createdAt   DateTime @default(now()) @map("created_at")
@@ -46,7 +46,7 @@ model Project {
 
 model Task {
   id          String     @id @default(uuid()) @db.Uuid
-  title       String     @db.Varchar(255)
+  title       String    
   description String?    @db.Text
   status      TaskStatus @default(TODO)
   projectId   String     @map("project_id") @db.Uuid
